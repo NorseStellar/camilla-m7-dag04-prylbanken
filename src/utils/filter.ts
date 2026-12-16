@@ -9,7 +9,18 @@ export const tomtFilter: Filter = { sok: "", kategori: "Alla", baraLediga: false
 //   - kategori: "Alla" matchar alla, annars måste kategorin vara samma
 //   - baraLediga: om true, visa bara prylar där ledig är true
 //   - maxPris: null = ingen gräns, annars prisPerDag <= maxPris
+
 export function filtreraPrylar(prylar: Pryl[], filter: Filter): Pryl[] {
-  void filter;
-  return prylar;
+   //  void filter;
+   return prylar.filter((pryl) => {
+      const matcharNamn = pryl.namn.toLowerCase().includes(filter.sok.toLowerCase());
+
+      const matcharKategori = filter.kategori === "Alla" || pryl.kategori === filter.kategori;
+
+      const matcharLedighet = !filter.baraLediga || pryl.ledig;
+
+      const matcharPris = filter.maxPris === null || pryl.prisPerDag <= filter.maxPris;
+
+      return matcharNamn && matcharKategori && matcharLedighet && matcharPris;
+   });
 }
