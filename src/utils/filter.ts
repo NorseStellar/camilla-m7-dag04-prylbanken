@@ -13,7 +13,7 @@ export const tomtFilter: Filter = { sok: "", kategori: "Alla", baraLediga: false
 export function filtreraPrylar(prylar: Pryl[], filter: Filter): Pryl[] {
    //  void filter;
    return prylar.filter((pryl) => {
-      const matcharNamn = pryl.namn.toLowerCase().includes(filter.sok.toLowerCase());
+      const matcharNamn = pryl.namn.toLowerCase().includes(filter.sok.trim().toLowerCase());
 
       const matcharKategori = filter.kategori === "Alla" || pryl.kategori === filter.kategori;
 
