@@ -8,15 +8,73 @@
 //   - <button type="button"> Rensa filter </button>          → onChange(tomtFilter)
 // Varje input ska ha value (eller checked) från filter, och onChange som anropar onChange med ett NYTT objekt.
 // Typer: ChangeEvent<HTMLInputElement> och ChangeEvent<HTMLSelectElement> (importera type ChangeEvent från react).
+
+import type { ChangeEvent } from "react";
 import type { Filter as FilterTyp } from "../types.ts";
+import { kategorier } from "../data/kategorier.ts";
+import { tomtFilter } from "../utils/filter.ts";
 
 type FilterProps = {
-  filter: FilterTyp;
-  onChange: (filter: FilterTyp) => void;
+   filter: FilterTyp;
+   onChange: (filter: FilterTyp) => void;
 };
 
 export default function Filter({ filter, onChange }: FilterProps) {
-  void filter;
-  void onChange;
-  return <div>Filter kommer här</div>;
+   return (
+      <form className="filter" aria-label="Filtrera prylar" onSubmit={(e) => e.preventDefault()}>
+         <label>
+            Sök{" "}
+            <input
+               type="text"
+               value={filter.sok}
+               onChange={(e: ChangeEvent<HTMLInputElement>) => onChange({ ...filter, sok: e.target.value })}
+            />
+         </label>
+
+         <label>
+            Kategori{" "}
+            <select
+               value={filter.kategori}
+               onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+                  onChange({ ...filter, kategori: e.target.value as FilterTyp["kategori"] })
+               }>
+               <option value="Alla">Alla</option>
+
+               {kategorier.map((kategori) => (
+                  <option key={kategori} value={kategori}>
+                     {kategori}
+                  </option>
+               ))}
+            </select>
+         </label>
+
+         <label>
+            Max pris per dag{" "}
+            <input
+               type="number"
+               min={0}
+               value={filter.maxPris ?? ""}
+               onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                  onChange({
+                     ...filter,
+                     maxPris: e.target.value === "" ? null : Number(e.target.value),
+                  })
+               }
+            />
+         </label>
+
+         <label className="filter__check">
+            <input
+               type="checkbox"
+               checked={filter.baraLediga}
+               onChange={(e: ChangeEvent<HTMLInputElement>) => onChange({ ...filter, baraLediga: e.target.checked })}
+            />
+            Bara lediga
+         </label>
+
+         <button type="button" onClick={() => onChange(tomtFilter)}>
+            Rensa filter
+         </button>
+      </form>
+   );
 }
